@@ -26,6 +26,13 @@ app.post('/alunos', (req,res) => {
     res.status(201).send('Aluno cadastrado com sucesso!'); // 201: A requisição foi bem sucedida e um novo recurso foi criado como resultado.
 })
 
+// Delete
+app.delete('/alunos/:id', (req,res) => {
+    let index = buscarIndexAluno(req.params.id) 
+    alunos.splice(index, 1) // 2º parametro indica a quantidade de itens a serem removidos
+    res.send(`Aluno com id ${req.params.id} excluido com sucesso`)
+})
+
 export default app; //preciso exportar para usar em outros módulos
 
 
