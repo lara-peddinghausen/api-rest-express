@@ -33,6 +33,12 @@ app.delete('/alunos/:id', (req,res) => {
     res.send(`Aluno com id ${req.params.id} excluido com sucesso`)
 })
 
+// Buscar aluno por id
+app.get('/alunos/:id', (req,res) => {
+    let index = buscarAlunoPorId(req.params.id) 
+    res.send(index)
+})
+
 export default app; //preciso exportar para usar em outros módulos
 
 
