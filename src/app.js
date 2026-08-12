@@ -13,6 +13,15 @@ const alunos = [
         {id: 4, nome: 'José', curso: 'ADS'}
 ]
 
+// Função auxiliar
+function buscarAlunoPorId(id) {
+    return alunos.filter( aluno => aluno.id == id ) // retorna o registro(aluno). Vai comparar o id do item aluno (da lista) com o id passado
+}
+
+function buscarIndexAluno(id) {
+    return alunos.findIndex( aluno => aluno.id == id ) // retorna o index
+}
+
 // Criando a rota raiz
 app.get('/', (req, res) => {  // request = requisição do cliente e response = resposta enviada pelo servidor
     res.send('Minha API REST com Express') // resposta do servidor
