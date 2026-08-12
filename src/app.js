@@ -20,6 +20,12 @@ app.get('/alunos', (req,res) => {
     res.status(200).send(alunos); // 200: A solicitação foi bem-sucedida.
 })
 
+// Rota lista alunos - POST (adiciona um novo aluno na lista)
+app.post('/alunos', (req,res) => {
+    alunos.push(req.body)
+    res.status(201).send('Aluno cadastrado com sucesso!'); // 201: A requisição foi bem sucedida e um novo recurso foi criado como resultado.
+})
+
 export default app; //preciso exportar para usar em outros módulos
 
 
