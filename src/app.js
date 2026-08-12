@@ -2,6 +2,9 @@ import express from 'express' // importa o framework Express
 
 const app =  express()
 
+// Express deve interpretar o corpo (body) como JSON
+app.use(express.json())
+
 // Mock
 const alunos = [
         {id: 1, nome: 'Bruno', curso: 'ADS'},
